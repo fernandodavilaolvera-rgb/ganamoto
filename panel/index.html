@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel · Gana Moto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b1a18;--bg2:#232220;--card:#2a2926;--line:#3a3834;--gold:#c9a96e;--gold2:#e2c58f;--gold-d:#8c7448;--tx:#f3efe6;--tx2:#c9c3b6;--mut:#8f8a80;--err:#e07a6a;--ok:#8fbf8a;--warn:#d9a441}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Montserrat',system-ui,sans-serif;font-size:14px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:14px 0 10px}
+.kick{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px}
+nav button{background:none;border:0;color:var(--tx2);font:inherit;font-weight:600;padding:8px 12px;border-radius:6px;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--card);color:var(--gold2)}
+main{padding:18px 0 40px}
+.box{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 10px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+.kpi .n{font-size:22px;font-weight:700;color:var(--gold2)}
+.kpi .l{font-size:12px;color:var(--tx2)}
+.prog{height:10px;background:#11100f;border-radius:6px;overflow:hidden;margin:8px 0 4px;border:1px solid var(--line)}
+.prog div{height:100%;background:linear-gradient(90deg,var(--gold-d),var(--gold2))}
+.pl{display:flex;justify-content:space-between;font-size:12px;color:var(--tx2)}
+input,select{width:100%;background:#151413;border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:10px 12px;font:inherit;font-size:15px;outline:none}
+input:focus{border-color:var(--gold)}
+label{display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--tx2);margin:12px 0 5px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#1b1a18;border:0;border-radius:6px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;font-size:13px}
+.btn.g{background:transparent;color:var(--gold);border:1px solid var(--gold-d)}
+.btn.r{background:transparent;color:var(--err);border:1px solid #6b3a33}
+.btn.s{padding:6px 10px;font-size:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.filtros{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.filtros button{background:var(--card);border:1px solid var(--line);color:var(--tx2);border-radius:16px;padding:5px 12px;font:inherit;font-size:12px;cursor:pointer}
+.filtros button.on{border-color:var(--gold);color:var(--gold2)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:8px}
+.item .t{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.item .nm{font-weight:600}
+.item .sub{font-size:12px;color:var(--tx2)}
+.tag{font-size:11px;padding:2px 8px;border-radius:10px;border:1px solid var(--line);white-space:nowrap}
+.tag.pendiente{color:var(--warn);border-color:#6b5426}.tag.pagada{color:var(--ok);border-color:#3e5a3b}.tag.cancelada,.tag.expirada{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.chip{padding:2px 8px;border-radius:10px;background:#151413;border:1px solid var(--gold-d);color:var(--gold2);font-weight:700;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}
+.cel{aspect-ratio:1;border-radius:3px;font-size:9px;display:flex;align-items:center;justify-content:center;background:#151413;color:var(--mut);cursor:default;border:1px solid transparent}
+.cel.apartado{background:#4d3d1c;color:#f0d9a5}.cel.pagado{background:var(--gold);color:#1b1a18;font-weight:700}.cel.reservado{background:#2d3b48;color:#cfe0ef;cursor:pointer}.cel.reservado.nom{border-color:#cfe0ef}
+.ley{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--tx2);margin:8px 0}
+.ley span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--tx2);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:1px;padding:6px 4px;border-bottom:1px solid var(--line)}
+td{padding:8px 4px;border-bottom:1px solid var(--line)}
+.tw{overflow-x:auto}
+.msg{color:var(--err);font-size:13px;margin-top:8px}
+.ok{color:var(--ok)}
+.gan{border-left:3px solid var(--gold);padding:10px 12px;background:var(--card);border-radius:0 8px 8px 0;margin-bottom:8px}
+.gan b{color:var(--gold2)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal.on{display:flex}
+.modal .in{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:18px;width:100%;max-width:420px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--gold);color:#1b1a18;padding:10px 18px;border-radius:8px;font-weight:600;display:none;z-index:30}
+.sw{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.sw input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
+#login{max-width:360px;margin:12vh auto 0}
+@media (max-width:600px){.grid{grid-template-columns:repeat(10,1fr)}.cel{font-size:10px}}
+@page{size:Letter;margin:13mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  main,div,section{break-inside:auto}
+  .item,.kpi,.gan,tr{break-inside:avoid}
+  h1,h2,h3{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  thead{display:table-header-group}
+  .no-print,nav,.btn{display:none!important}
+  a[href]:after{content:none}
+}
+</style>
+</head>
+<body>
+<div id="login" class="wrap">
+  <div class="kick">Gana Moto · Panel</div>
+  <h2 style="margin-top:8px">Entrar</h2>
+  <label for="clave">Clave</label>
+  <input type="password" id="clave" autocomplete="current-password">
+  <button class="btn" id="entrar" style="margin-top:14px;width:100%">Entrar</button>
+  <div class="msg" id="lmsg"></div>
+</div>
+
+<div id="app" style="display:none">
+<header class="no-print"><div class="wrap">
+  <div class="hd"><span class="kick">Gana Moto · Panel</span><button class="btn g s" id="salir">Salir</button></div>
+  <nav id="nav"></nav>
+</div></header>
+<main class="wrap" id="vista"></main>
+</div>
+
+<div class="modal" id="modal"><div class="in" id="modalIn"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SB='https://rcotlydvsubvdapubnkx.supabase.co', KEY='sb_publishable_cikBH4AxmpYZbk_gGNZelg_y-NBVX9T', SITIO='https://ganamoto.mx';
+const $=id=>document.getElementById(id);
+const peso=n=>'$'+Number(n||0).toLocaleString('es-MX');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let CLAVE=''; try{CLAVE=sessionStorage.getItem('gm_clave')||''}catch(e){}
+async function adm(accion,d){
+  const r=await fetch(SB+'/rest/v1/rpc/gm_admin',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({p_clave:CLAVE,p_accion:accion,d:d||{}})});
+  const t=await r.text(); let j=null; try{j=t?JSON.parse(t):null}catch(e){}
+  if(!r.ok) throw new Error((j&&j.message)||'Error de conexión');
+  return j;
+}
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2200);}
+function modal(html){$('modalIn').innerHTML=html;$('modal').classList.add('on');}
+function cerrarModal(){$('modal').classList.remove('on');}
+$('modal').onclick=e=>{if(e.target.id==='modal')cerrarModal();};
+function preguntar(texto,boton,cb){
+  modal('<p style="margin-top:0">'+texto+'</p><div class="row" style="justify-content:flex-end"><button class="btn g" onclick="cerrarModal()">No</button><button class="btn" id="mOk">'+boton+'</button></div>');
+  $('mOk').onclick=async()=>{$('mOk').disabled=true;try{await cb();cerrarModal();}catch(e){$('mOk').disabled=false;$('modalIn').insertAdjacentHTML('beforeend','<div class="msg">'+esc(e.message)+'</div>');}};
+}
+function copiar(t){navigator.clipboard?.writeText(t).then(()=>toast('Copiado')).catch(()=>toast(t));}
+
+// ===== login =====
+async function entrar(){
+  $('lmsg').textContent='';
+  try{await adm('resumen');try{sessionStorage.setItem('gm_clave',CLAVE)}catch(e){}$('login').style.display='none';$('app').style.display='block';ir('resumen');}
+  catch(e){$('lmsg').textContent=e.message;CLAVE='';}
+}
+$('entrar').onclick=()=>{CLAVE=$('clave').value;entrar();};
+$('clave').onkeydown=e=>{if(e.key==='Enter'){CLAVE=$('clave').value;entrar();}};
+$('salir').onclick=()=>{try{sessionStorage.removeItem('gm_clave')}catch(e){};location.reload();};
+if(CLAVE)entrar();
+
+const TABS={resumen:'Resumen',compras:'Compras',vendedores:'Vendedores',boletos:'Boletos',sorteo:'Sorteo',ajustes:'Ajustes'};
+let tab='resumen';
+function nav(){$('nav').innerHTML=Object.entries(TABS).map(([k,v])=>'<button class="'+(k===tab?'on':'')+'" onclick="ir(\''+k+'\')">'+v+'</button>').join('');}
+async function ir(t){tab=t;nav();const v=$('vista');v.innerHTML='<p style="color:var(--mut)">Cargando…</p>';try{await V[t](v);}catch(e){v.innerHTML='<div class="msg">'+esc(e.message)+'</div>';}}
+
+const V={};
+// ===== resumen =====
+V.resumen=async v=>{
+  const r=await adm('resumen');
+  const meta=+r.meta, comp=r.recaudado+r.por_cobrar, etapa=comp>=meta?'Etapa 2 · azar parejo':'Etapa 1 · cubriendo la meta';
+  v.innerHTML=`
+  <div class="box"><h2>Dinero</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="n">${peso(r.recaudado)}</div><div class="l">Cobrado</div></div>
+      <div class="kpi"><div class="n">${peso(r.por_cobrar)}</div><div class="l">Apartado por cobrar (${r.apartados} boletos)</div></div>
+    </div>
+    <div class="pl" style="margin-top:14px"><span>Meta del algoritmo ${peso(meta)} en ${r.objetivo} boletos</span><span>${Math.round(comp/meta*100)}%</span></div>
+    <div class="prog"><div style="width:${Math.min(100,comp/meta*100)}%"></div></div>
+    <div class="pl"><span>${etapa}</span><span>cuenta cobrado + apartado</span></div>
+  </div>
+  <div class="box"><h2>Boletos</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="n">${r.pagados}</div><div class="l">Pagados</div></div>
+      <div class="kpi"><div class="n">${r.libres}</div><div class="l">Disponibles</div></div>
+      <div class="kpi"><div class="n">${r.apartados}</div><div class="l">Apartados</div></div>
+      <div class="kpi"><div class="n">${r.reservados}</div><div class="l">Reservados</div></div>
+    </div>
+    <div class="pl" style="margin-top:14px"><span>Para que se juegue: ${r.minimo} pagados</span><span>${r.pagados} de ${r.minimo}</span></div>
+    <div class="prog"><div style="width:${Math.min(100,r.pagados/r.minimo*100)}%"></div></div>
+  </div>
+  ${r.compras_pendientes?`<div class="box"><div class="row" style="justify-content:space-between"><span>${r.compras_pendientes} compras esperando pago</span><button class="btn s" onclick="filtroC='pendiente';ir('compras')">Ver</button></div></div>`:''}
+  <div class="box"><div class="row" style="justify-content:space-between"><span>Venta ${r.config.venta_abierta?'<b class="ok">abierta</b>':'<b style="color:var(--err)">cerrada</b>'}</span><button class="btn g s" onclick="ir('ajustes')">Ajustes</button></div></div>`;
+};
+
+// ===== compras =====
+let filtroC='pendiente', buscaC='', COMPRAS=[];
+V.compras=async v=>{
+  COMPRAS=await adm('compras');
+  v.innerHTML=`<div class="box"><h2>Compras</h2>
+    <input id="bc" placeholder="Buscar por nombre, teléfono, folio o número" value="${esc(buscaC)}">
+    <div class="filtros" id="fc"></div><div id="lc"></div></div>`;
+  $('bc').oninput=e=>{buscaC=e.target.value;pintarC();};
+  pintarC();
+};
+function pintarC(){
+  const fs={pendiente:'Por pagar',pagada:'Pagadas',todas:'Todas',expirada:'Expiradas',cancelada:'Canceladas'};
+  $('fc').innerHTML=Object.entries(fs).map(([k,t])=>`<button class="${k===filtroC?'on':''}" onclick="filtroC='${k}';pintarC()">${t} (${k==='todas'?COMPRAS.length:COMPRAS.filter(c=>c.estado===k).length})</button>`).join('');
+  const q=buscaC.trim().toLowerCase();
+  const L=COMPRAS.filter(c=>(filtroC==='todas'||c.estado===filtroC)&&(!q||(c.nombre||'').toLowerCase().includes(q)||(c.telefono||'').includes(q)||String(c.folio)===q||c.numeros.map(String).includes(q)));
+  $('lc').innerHTML=L.length?L.map(c=>`<div class="item">
+    <div class="t"><div><div class="nm">#${c.folio} · ${esc(c.nombre)}</div>
+      <div class="sub"><a href="https://wa.me/52${c.telefono}" target="_blank" rel="noopener" style="color:var(--gold2)">${c.telefono}</a>${c.correo?' · '+esc(c.correo):''}${c.vendedor?' · vendió '+esc(c.vendedor):''}</div>
+      <div class="sub">${new Date(c.creado_at).toLocaleString('es-MX',{dateStyle:'medium',timeStyle:'short'})}${c.estado==='pendiente'?' · aparta hasta '+new Date(c.expira_at).toLocaleString('es-MX',{dateStyle:'short',timeStyle:'short'}):''}</div></div>
+      <div style="text-align:right"><span class="tag ${c.estado}">${c.estado}</span><div style="font-weight:700;margin-top:6px">${peso(c.total)}</div></div></div>
+    <div class="chips">${c.numeros.map(n=>'<span class="chip">'+n+'</span>').join('')}</div>
+    ${c.estado==='pendiente'?`<div class="row"><button class="btn s" onclick="pagar('${c.id}',${c.folio},${c.total})">Marcar pagada</button><button class="btn r s" onclick="cancelar('${c.id}',${c.folio})">Cancelar</button></div>`:''}
+    ${c.estado==='pagada'?`<div class="row"><span class="sub">Pagada ${c.medio?'· '+esc(c.medio):''}</span><button class="btn r s" onclick="cancelar('${c.id}',${c.folio},true)">Cancelar</button></div>`:''}
+  </div>`).join(''):'<p style="color:var(--mut)">No hay compras aquí.</p>';
+}
+function pagar(id,folio,total){
+  modal(`<h2>Pago del folio ${folio}</h2><p>Total ${peso(total)}</p><label>Medio</label>
+    <select id="mMedio"><option>Transferencia</option><option>Efectivo</option><option>Clip</option><option>Mercado Pago</option></select>
+    <label>Referencia (opcional)</label><input id="mRef">
+    <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn g" onclick="cerrarModal()">Cancelar</button><button class="btn" id="mOk">Confirmar pago</button></div><div class="msg" id="mMsg"></div>`);
+  $('mOk').onclick=async()=>{try{await adm('pagar',{id,medio:$('mMedio').value,ref:$('mRef').value});cerrarModal();toast('Pago registrado');ir('compras');}catch(e){$('mMsg').textContent=e.message;}};
+}
+function cancelar(id,folio,pagada){
+  preguntar(`¿Cancelar el folio ${folio}? Sus números regresan a la tómbola.${pagada?' <b>Esta compra ya estaba pagada</b>; el reembolso se hace aparte.':''}`,'Sí, cancelar',async()=>{await adm('cancelar',{id});toast('Compra cancelada');ir('compras');});
+}
+
+// ===== vendedores =====
+let VEND=[];
+V.vendedores=async v=>{
+  VEND=await adm('vendedores');
+  v.innerHTML=`<div class="box"><h2>Nuevo vendedor</h2>
+    <div class="row"><input id="vn" placeholder="Nombre" style="flex:2;min-width:160px"><input id="vt" placeholder="WhatsApp" inputmode="numeric" style="flex:1;min-width:120px"><button class="btn" id="va">Agregar</button></div><div class="msg" id="vm"></div></div>
+    <div class="box"><h2>Ranking</h2><p class="sub" style="margin-top:-6px;color:var(--tx2);font-size:12px">Cuenta solo boletos pagados.</p>
+    ${VEND.length?`<div class="tw"><table><thead><tr><th>#</th><th>Vendedor</th><th>Boletos</th><th>Dinero</th><th></th></tr></thead><tbody>
+    ${VEND.map((x,i)=>`<tr style="${x.activo?'':'opacity:.45'}"><td>${i+1}</td><td><b>${esc(x.nombre)}</b><div class="sub" style="font-size:11px;color:var(--tx2)">Código ${x.codigo}</div></td><td>${x.boletos}</td><td>${peso(x.dinero)}</td>
+    <td style="text-align:right;white-space:nowrap"><button class="btn g s" onclick="copiar('${SITIO}/?v=${x.codigo}')">Liga</button> <button class="btn g s" onclick="togV('${x.id}',${!x.activo})">${x.activo?'Pausar':'Activar'}</button></td></tr>`).join('')}
+    </tbody></table></div>`:'<p style="color:var(--mut)">Aún no hay vendedores.</p>'}</div>`;
+  $('va').onclick=async()=>{$('vm').textContent='';try{const r=await adm('vendedor_guardar',{nombre:$('vn').value,telefono:$('vt').value.replace(/\D/g,'')});
+    modal(`<h2>Vendedor agregado</h2><p>Su liga para vender:</p><p><b style="color:var(--gold2);word-break:break-all">${SITIO}/?v=${r.codigo}</b></p><div class="row" style="justify-content:flex-end"><button class="btn g" onclick="cerrarModal();ir('vendedores')">Cerrar</button><button class="btn" onclick="copiar('${SITIO}/?v=${r.codigo}')">Copiar liga</button></div>`);}
+    catch(e){$('vm').textContent=e.message;}};
+};
+async function togV(id,activo){await adm('vendedor_activo',{id,activo});ir('vendedores');}
+
+// ===== boletos =====
+let BOL=[];
+V.boletos=async v=>{
+  BOL=await adm('boletos');
+  if(!VEND.length){try{VEND=await adm('vendedores')}catch(e){}}
+  const cnt=e=>BOL.filter(b=>b.e===e).length;
+  v.innerHTML=`<div class="box"><h2>Los 1,000 boletos</h2>
+    <div class="ley"><span style="--c:#151413">Libre ${cnt('libre')}</span><span style="--c:#4d3d1c">Apartado ${cnt('apartado')}</span><span style="--c:var(--gold)">Pagado ${cnt('pagado')}</span><span style="--c:#2d3b48">Reservado ${cnt('reservado')}</span></div>
+    <p style="font-size:12px;color:var(--tx2);margin:4px 0 10px">Toca un reservado para ponerle nombre; los reservados con borde ya tienen nombre y entran al sorteo.</p>
+    <div class="grid" id="gr"></div></div>`;
+  $('gr').innerHTML=BOL.map(b=>`<div class="cel ${b.e}${b.e==='reservado'&&b.q?' nom':''}" title="${b.n}${b.q?' · '+esc(b.q):''}" ${b.e==='reservado'?`onclick="reservar(${b.n})"`:''}>${b.n}</div>`).join('');
+};
+function reservar(n){
+  const b=BOL.find(x=>x.n===n);
+  modal(`<h2>Reservado ${n}</h2><label>Nombre de quien lo recibe</label><input id="rn" value="${esc(b.q||'')}">
+    <label>Vendedor (opcional)</label><select id="rv"><option value="">—</option>${VEND.map(x=>`<option value="${x.id}">${esc(x.nombre)}</option>`).join('')}</select>
+    <p style="font-size:12px;color:var(--tx2)">Mientras no tenga nombre, si sale en el sorteo se pasa al siguiente número.</p>
+    <div class="row" style="justify-content:flex-end"><button class="btn g" onclick="cerrarModal()">Cancelar</button><button class="btn" id="mOk">Guardar</button></div><div class="msg" id="mMsg"></div>`);
+  $('mOk').onclick=async()=>{try{await adm('reservado_asignar',{numero:n,nombre:$('rn').value,vendedor_id:$('rv').value});cerrarModal();toast('Guardado');ir('boletos');}catch(e){$('mMsg').textContent=e.message;}};
+}
+
+// ===== sorteo =====
+V.sorteo=async v=>{
+  v.innerHTML=`<div class="box"><h2>Resultado de la Lotería Nacional</h2>
+    <p style="color:var(--tx2);font-size:13px;margin-top:-4px">Escribe el número completo del primer, segundo y tercer premio; se usan las últimas tres cifras.</p>
+    <label>Primer premio</label><input id="s1" inputmode="numeric"><label>Segundo premio</label><input id="s2" inputmode="numeric"><label>Tercer premio</label><input id="s3" inputmode="numeric">
+    <button class="btn" id="sb" style="margin-top:14px">Ver ganadores</button><div class="msg" id="sm"></div><div id="sr" style="margin-top:14px"></div></div>`;
+  $('sb').onclick=async()=>{
+    $('sm').textContent='';const vals=['s1','s2','s3'].map(i=>parseInt($(i).value.replace(/\D/g,''),10));
+    if(vals.some(x=>isNaN(x))){$('sm').textContent='Captura los tres resultados';return;}
+    try{const r=await adm('sorteo',{resultados:vals});
+      $('sr').innerHTML=r.map(g=>`<div class="gan"><div class="kick">${['','Primer','Segundo','Tercer'][g.lugar]} lugar · salió ${g.sorteado}${g.sorteado!==g.numero?' → pasa al '+g.numero:''}</div>
+      <div style="font-size:20px;font-weight:700;margin:4px 0">Boleto <b>${g.numero}</b> · ${esc(g.nombre)}</div>
+      <div class="sub" style="color:var(--tx2)">${g.telefono?'WhatsApp '+g.telefono+' · folio '+g.folio:'Boleto reservado'}${g.vendedor?' · vendió <b>'+esc(g.vendedor)+'</b> (bono '+peso(g.bono)+')':' · sin vendedor'}</div></div>`).join('');
+    }catch(e){$('sm').textContent=e.message;}
+  };
+};
+
+// ===== ajustes =====
+V.ajustes=async v=>{
+  const r=await adm('resumen'), c=r.config;
+  v.innerHTML=`<div class="box"><h2>Venta</h2>
+    <div class="sw"><span>Venta abierta</span><input type="checkbox" id="aVA" ${c.venta_abierta?'checked':''}></div>
+    <label>WhatsApp para recibir pagos (aparece en el botón “Pagar por WhatsApp”)</label><div class="row"><input id="aWA" value="${esc(c.contacto_whatsapp||'')}" inputmode="numeric" style="flex:1"><button class="btn s" onclick="guardar('contacto_whatsapp',$('aWA').value.replace(/\\D/g,''))">Guardar</button></div>
+    <label>Horas que se aparta un boleto sin pago</label><div class="row"><input id="aAH" type="number" value="${Math.round(c.apartado_minutos/60)}" style="flex:1"><button class="btn s" onclick="guardar('apartado_minutos',Math.max(1,+$('aAH').value)*60)">Guardar</button></div>
+    <label>Boletos por compra (máximo)</label><div class="row"><input id="aMx" type="number" value="${c.max_por_compra}" style="flex:1"><button class="btn s" onclick="guardar('max_por_compra',Math.min(10,Math.max(1,+$('aMx').value)))">Guardar</button></div></div>
+  <div class="box"><h2>Algoritmo</h2>
+    <label>Meta a cubrir (pesos)</label><div class="row"><input id="aMe" type="number" value="${c.meta}" style="flex:1"><button class="btn s" onclick="guardar('meta',+$('aMe').value)">Guardar</button></div>
+    <label>En cuántos boletos</label><div class="row"><input id="aOb" type="number" value="${c.objetivo_boletos}" style="flex:1"><button class="btn s" onclick="guardar('objetivo_boletos',+$('aOb').value)">Guardar</button></div></div>
+  <div class="box"><h2>Cambiar clave</h2><div class="row"><input id="aCl" type="password" placeholder="Nueva clave (mínimo 8)" style="flex:1"><button class="btn s" id="aClB">Cambiar</button></div><div class="msg" id="aClM"></div></div>`;
+  $('aVA').onchange=e=>guardar('venta_abierta',e.target.checked);
+  $('aClB').onclick=async()=>{try{await adm('cambiar_clave',{nueva:$('aCl').value});CLAVE=$('aCl').value;try{sessionStorage.setItem('gm_clave',CLAVE)}catch(e){};toast('Clave cambiada');$('aCl').value='';}catch(e){$('aClM').textContent=e.message;}};
+};
+async function guardar(clave,valor){try{await adm('config',{clave,valor});toast('Guardado');}catch(e){toast(e.message);}}
+</script>
+</body>
+</html>
