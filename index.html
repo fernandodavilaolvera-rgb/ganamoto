@@ -46,6 +46,19 @@ h2{font-size:24px;font-weight:600;margin:0 0 6px}
 .cash{font-size:40px;font-weight:700;color:var(--gold2);line-height:1.05}
 .mxn{font-size:10.5px;letter-spacing:3px;color:var(--tx2)}
 /* premios 2 y 3 */
+.cashban{margin-top:14px;background:linear-gradient(135deg,#d8b97c,#b8954f);color:#1b1a18;border-radius:8px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cashban .o{font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:700}
+.cashban .v{font-size:34px;font-weight:800;line-height:1}
+.cashban .v small{font-size:12px;letter-spacing:2px;font-weight:700;margin-left:6px}
+.cashban.s{padding:10px 12px;margin-top:10px}.cashban.s .o{font-size:10.5px;letter-spacing:2px}.cashban.s .v{font-size:24px}
+.vendban{margin-top:22px;border:2px solid var(--gold);border-radius:10px;padding:20px;background:radial-gradient(circle at 100% 0,rgba(201,169,110,.25),transparent 60%),var(--card);text-align:center}
+.vendban .k{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700}
+.vendban h3{font-size:24px;margin:6px 0 4px}
+.vendban p{color:var(--tx2);margin:0 0 14px;font-size:14px}
+.vendban .bs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.vendban .bs div{background:#151413;border:1px solid var(--gold-d);border-radius:8px;padding:10px 6px}
+.vendban .bs b{display:block;font-size:24px;color:var(--gold2)}
+.vendban .bs span{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--tx2)}
 .p23{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
 .p23 .ph{height:130px;border-radius:6px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
 .p23 .ph img{max-width:100%;max-height:100%;object-fit:contain}
@@ -129,6 +142,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:40px 0 34px}
   .cash{font-size:34px}
   .p23{grid-template-columns:1fr 1fr;gap:12px}
   .p23 .ph{height:100px}
+  .cashban .v{font-size:28px}.cashban.s .v{font-size:20px}.vendban h3{font-size:19px}.vendban .bs b{font-size:19px}
   .p23 .t{font-size:14px}
   .p23 .c b{font-size:20px}
   .pasos{grid-template-columns:1fr}
@@ -167,25 +181,23 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:40px 0 34px}
       <div><div class="num">01</div><div class="lugar">Primer lugar</div></div>
       <div class="det">
         <div class="m">Royal Enfield Himalayan 450<small>o BMW G 310 GS</small></div>
-        <div class="oe">O en efectivo</div>
-        <div class="cash">$140,000</div>
-        <div class="mxn">PESOS MXN</div>
       </div>
     </div>
   </div>
+  <div class="cashban"><span class="o">O llévate en efectivo</span><span class="v">$140,000<small>MXN</small></span></div>
 
   <div class="p23">
     <div>
       <div class="ph"><img src="img/casco.jpg" alt="Casco Klim Alpha 1"></div>
       <div class="lugar">Segundo lugar</div>
       <div class="t">Casco Klim Alpha 1</div>
-      <div class="c"><span class="oe" style="margin:0">O en efectivo</span><b>$15,000</b><span class="mxn">MXN</span></div>
+      <div class="cashban s"><span class="o">O en efectivo</span><span class="v">$15,000</span></div>
     </div>
     <div>
       <div class="ph dark"><svg viewBox="0 0 64 64"><path d="M22 8l10 6 10-6 12 6 6 14-8 4-4-8v34H16V24l-4 8-8-4 6-14z"/><path d="M32 14v42M27 30h10"/></svg>Touring</div>
       <div class="lugar">Tercer lugar</div>
       <div class="t">Chamarra touring</div>
-      <div class="c"><span class="oe" style="margin:0">O en efectivo</span><b>$5,000</b><span class="mxn">MXN</span></div>
+      <div class="cashban s"><span class="o">O en efectivo</span><span class="v">$5,000</span></div>
     </div>
   </div>
 
@@ -212,7 +224,8 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:40px 0 34px}
       <div class="paso"><b>3</b><p>Pagas lo que dice tu número: el 37 cuesta $37 y el 850 cuesta $850.</p></div>
       <div class="paso"><b>4</b><p>El 6 de enero se juega con la Lotería Nacional; todos los boletos tienen la misma oportunidad.</p></div>
     </div>
-    <div class="bono"><b>¿Vendes boletos?</b> Si el boleto ganador lo vendiste tú, también ganas: <b>$12,000</b> por el primer lugar, <b>$5,000</b> por el segundo y <b>$3,000</b> por el tercero.</div>
+    <div class="vendban"><div class="k">¿Vendes boletos?</div><h3>Si vendiste un boleto ganador, tú también ganas</h3><p>Pide tu liga de vendedor; cada boleto que se compre con ella queda a tu nombre.</p>
+      <div class="bs"><div><b>$12,000</b><span>1er lugar</span></div><div><b>$5,000</b><span>2do lugar</span></div><div><b>$3,000</b><span>3er lugar</span></div></div></div>
   </section>
 
   <section id="participa" class="no-print">
@@ -238,7 +251,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:40px 0 34px}
     </div>
   </section>
 
-  <section class="no-print">
+  <section class="no-print" id="misBox">
     <div class="box">
       <div class="kick">Mis boletos</div>
       <h2 style="font-size:19px">Consulta tu compra</h2>
@@ -294,7 +307,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:40px 0 34px}
       <p id="pagoTxt"></p>
       <div id="pagoBtns" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px"></div>
       <p style="font-size:12px;color:var(--mut);margin-top:16px">Guarda tu folio; con él y tu WhatsApp puedes consultar tus boletos.</p>
-      <button class="btn ghost" id="cerrar" style="margin-top:6px">Listo</button>
+      <button class="btn ghost" id="cerrar" style="margin-top:6px">Ver mis boletos</button>
     </div>
   </div>
 </div>
@@ -308,6 +321,12 @@ async function rpc(fn,body){
   return j;
 }
 const $=id=>document.getElementById(id);
+async function fn(body){
+  const r=await fetch(SB+'/functions/v1/ganamoto-clip',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||j.error) throw new Error(j.error||'No se pudo conectar; intenta de nuevo');
+  return j;
+}
 const peso=n=>'$'+Number(n).toLocaleString('es-MX');
 let cant=1, maxCant=5, estado=null;
 const vendCode=(new URLSearchParams(location.search).get('v')||'').trim().toUpperCase();
@@ -333,7 +352,25 @@ async function cargar(){
   }catch(e){$('vendidosTxt').textContent='—';}
   if(vend){try{const r=await rpc('gm_vendedor',{p_codigo:vend}); if(r&&r.nombre){$('vendNom').textContent=r.nombre;$('vendBox').style.display='block';} else vend='';}catch(e){}}
 }
-cargar();
+cargar().then(regresoPago);
+async function regresoPago(){
+  const q=new URLSearchParams(location.search); if(!q.get('pago'))return;
+  const folio=+q.get('folio'), t=q.get('t')||'';
+  history.replaceState(null,'',location.pathname);
+  $('reels').innerHTML='';$('pagoBtns').innerHTML='';$('folio').textContent='Folio '+folio;
+  $('tomTit').textContent='Revisando tu pago…';$('ov').classList.add('on');document.body.style.overflow='hidden';
+  try{localStorage.setItem('gm_ult',JSON.stringify({folio,tel:t}))}catch(e){}
+  for(let i=0;i<6;i++){
+    try{const r=await fn({accion:'verificar',folio,telefono:t});
+      $('tot').textContent=peso(r.total);
+      $('reels').innerHTML='<div class="chips" style="justify-content:center">'+r.numeros.map(n=>'<span class="chip" style="font-size:22px;padding:8px 16px">'+n+'</span>').join('')+'</div>';
+      if(r.estado==='pagada'){$('tomTit').textContent='¡Pago recibido! Ya estás participando';$('pagoTxt').innerHTML='Tus boletos están confirmados. Mucha suerte el 6 de enero 🏍️';$('res').classList.add('on');cargar();return;}
+      if(r.estado!=='pendiente'){$('tomTit').textContent='Esta compra ya no está activa';$('pagoTxt').textContent='El apartado venció; puedes girar de nuevo la tómbola.';$('res').classList.add('on');return;}
+    }catch(e){}
+    await espera(2500);
+  }
+  $('tomTit').textContent='Aún no vemos tu pago';$('pagoTxt').textContent='Si ya pagaste, en unos minutos aparece confirmado en Mis boletos.';$('res').classList.add('on');
+}
 
 // ===== tómbola =====
 function crearTicket(i){
@@ -390,7 +427,13 @@ $('girar').onclick=async()=>{
   const expTxt=exp.toLocaleString('es-MX',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
   const btns=$('pagoBtns'); btns.innerHTML='';
   $('pagoTxt').innerHTML='Tus números quedan apartados hasta el <b>'+expTxt+'</b>; te contactamos por WhatsApp para completar tu pago.';
-  if(r.contacto){
+  if((estado&&estado.modo_pago)==='clip'){
+    const mins=Math.max(1,Math.round((exp-Date.now())/60000));
+    $('pagoTxt').innerHTML='Tienes <b>'+(mins>=120?Math.round(mins/60)+' horas':mins+' minutos')+'</b> para pagar; si no se completa el pago, los números regresan a la tómbola.';
+    const b=document.createElement('button');b.className='btn';b.textContent='Pagar '+peso(r.total)+' con tarjeta';
+    b.onclick=async()=>{b.disabled=true;b.textContent='Abriendo pago…';try{const p=await fn({accion:'crear',folio:r.folio,telefono:datos.telefono});location.href=p.url;}catch(e){b.disabled=false;b.textContent='Pagar '+peso(r.total)+' con tarjeta';$('pagoTxt').insertAdjacentHTML('beforeend','<div class="msg">'+e.message+'</div>');}};
+    btns.appendChild(b);
+  } else if(r.contacto){
     const msg=encodeURIComponent('Hola, quiero pagar mis boletos de Gana Moto. Folio '+r.folio+', números '+r.numeros.join(', ')+', total '+peso(r.total)+'.');
     const a=document.createElement('a');a.className='btn';a.href='https://wa.me/52'+String(r.contacto).replace(/\D/g,'').slice(-10)+'?text='+msg;a.target='_blank';a.rel='noopener';a.textContent='Pagar por WhatsApp';btns.appendChild(a);
   }
@@ -399,7 +442,12 @@ $('girar').onclick=async()=>{
   $('acepta').checked=false;
   cargar();
 };
-$('cerrar').onclick=()=>{$('ov').classList.remove('on');document.body.style.overflow='';$('girar').disabled=!$('acepta').checked;};
+$('cerrar').onclick=()=>{
+  $('ov').classList.remove('on');document.body.style.overflow='';
+  ['nombre','tel','correo'].forEach(i=>$(i).value='');$('girar').disabled=true;
+  try{const u=JSON.parse(localStorage.getItem('gm_ult')||'null');if(u){$('qFolio').value=u.folio;$('qTel').value=u.tel;}}catch(e){}
+  $('qBtn').click(); $('misBox').scrollIntoView({behavior:'smooth',block:'start'});
+};
 
 // ===== mis boletos =====
 try{const u=JSON.parse(localStorage.getItem('gm_ult')||'null');if(u){$('qFolio').value=u.folio;$('qTel').value=u.tel;}}catch(e){}
@@ -412,6 +460,7 @@ $('qBtn').onclick=async()=>{
     if(!r){out.innerHTML='<div class="msg">No encontramos esa compra</div>';return;}
     const est={pendiente:'Apartado, pendiente de pago',pagada:'Pagado',cancelada:'Cancelado',expirada:'Expiró sin pago'}[r.estado]||r.estado;
     out.innerHTML='<p style="margin:16px 0 0;color:var(--tx2)">'+r.nombre.replace(/[<>&]/g,'')+' · <b style="color:var(--tx)">'+est+'</b> · '+peso(r.total)+'</p><div class="chips">'+r.numeros.map(n=>'<span class="chip">'+n+'</span>').join('')+'</div>';
+    if(r.estado==='pendiente'&&estado&&estado.modo_pago==='clip'){const b=document.createElement('button');b.className='btn';b.style.marginTop='14px';b.textContent='Pagar '+peso(r.total)+' con tarjeta';b.onclick=async()=>{b.disabled=true;try{const p=await fn({accion:'crear',folio:f,telefono:t});location.href=p.url;}catch(e){b.disabled=false;out.insertAdjacentHTML('beforeend','<div class="msg">'+e.message+'</div>');}};out.appendChild(b);}
   }catch(e){out.innerHTML='<div class="msg">'+e.message+'</div>';}
 };
 </script>
