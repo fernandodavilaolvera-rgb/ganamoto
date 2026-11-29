@@ -91,6 +91,8 @@ input:focus{border-color:var(--gold)}
 .vend b{color:var(--gold2)}
 .leyenda{text-transform:none;letter-spacing:normal;font-weight:400;line-height:1.5;display:flex;gap:12px;align-items:flex-start;margin-top:18px;padding:14px;border:1px solid var(--gold-d);border-radius:8px;background:rgba(201,169,110,.07);font-size:13.5px;color:var(--tx);cursor:pointer}
 .leyenda input{width:22px;height:22px;accent-color:var(--gold);flex-shrink:0;margin-top:1px}
+.avisopago{margin-top:16px;padding:12px 14px;border-radius:8px;background:linear-gradient(135deg,#d8b97c,#b8954f);color:#1b1a18;font-size:14px;font-weight:600;text-align:center}
+.cuenta{font-size:13px;color:var(--gold2);margin-top:10px;letter-spacing:1px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--gold);color:#1b1a18;border:0;border-radius:6px;padding:16px 26px;font:inherit;font-weight:700;letter-spacing:3px;text-transform:uppercase;font-size:14px;cursor:pointer;text-decoration:none}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .btn.block{width:100%;margin-top:18px}
@@ -244,8 +246,9 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:40px 0 34px}
       <div class="vend" id="vendBox" style="display:none">Te atiende: <b id="vendNom"></b></div>
       <label class="leyenda" for="acepta">
         <input type="checkbox" id="acepta">
-        <span>Entiendo que la tómbola me asignará <b>números al azar entre el 1 y el 1,000</b> y que se me cobrará <b>el precio de los números que salgan, sean cuales sean</b>. No hay cambios ni cancelaciones.</span>
+        <span>Entiendo que la tómbola me asignará <b>números al azar entre el 1 y el 1,000</b>, que al terminar <b>se abre de inmediato la pantalla de pago</b> y que se me cobrará <b>el total de los números que salgan, sean cuales sean</b>. No hay cambios ni cancelaciones; si no pago, no podré volver a girar en 24 horas.</span>
       </label>
+      <div class="avisopago">🔒 Al girar, se abre el pago de inmediato: <b>sean los números que sean, se te cobra el total</b>.</div>
       <button class="btn block" id="girar" disabled>Girar la tómbola</button>
       <div class="msg" id="msg"></div>
       <p id="cerrada" style="display:none;color:var(--tx2)">La venta de boletos está cerrada por ahora.</p>
@@ -330,6 +333,7 @@ async function fn(body){
 }
 const peso=n=>'$'+Number(n).toLocaleString('es-MX');
 let cant=1, maxCant=5, estado=null;
+let DEV=''; try{DEV=localStorage.getItem('gm_dev')||'';if(!DEV){DEV=(crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2)));localStorage.setItem('gm_dev',DEV);}}catch(e){}
 const vendCode=(new URLSearchParams(location.search).get('v')||'').trim().toUpperCase();
 if(vendCode){try{localStorage.setItem('gm_v',vendCode)}catch(e){}}
 let vend=vendCode; if(!vend){try{vend=localStorage.getItem('gm_v')||''}catch(e){}}
@@ -405,7 +409,7 @@ const espera=ms=>new Promise(r=>setTimeout(r,ms));
 
 $('girar').onclick=async()=>{
   $('msg').textContent='';
-  const datos={nombre:$('nombre').value.trim(),telefono:$('tel').value.replace(/\D/g,''),correo:$('correo').value.trim(),cantidad:cant,acepta:$('acepta').checked,vendedor:vend||''};
+  const datos={nombre:$('nombre').value.trim(),telefono:$('tel').value.replace(/\D/g,''),correo:$('correo').value.trim(),cantidad:cant,acepta:$('acepta').checked,vendedor:vend||'',dispositivo:DEV};
   if(datos.nombre.length<3){$('msg').textContent='Escribe tu nombre completo';return;}
   if(datos.telefono.length!==10){$('msg').textContent='Escribe tu WhatsApp a 10 dígitos';return;}
   if(!datos.acepta){$('msg').textContent='Acepta la leyenda de cobro para girar';return;}
@@ -417,11 +421,17 @@ $('girar').onclick=async()=>{
   let r;
   try{ [r]=await Promise.all([rpc('gm_girar',{p:datos}),espera(1600)]); }
   catch(e){ $('ov').classList.remove('on'); document.body.style.overflow=''; $('msg').textContent=e.message; $('girar').disabled=false; return; }
-  for(let i=0;i<r.numeros.length;i++){
-    await pararDigitos(ts[i],r.numeros[i]);
-    await espera(350);
+  if(r.existente){
+    reels.innerHTML='<div class="chips" style="justify-content:center">'+r.numeros.map(n=>'<span class="chip" style="font-size:22px;padding:8px 16px">'+n+'</span>').join('')+'</div>';
+    $('tomTit').textContent='Ya tienes estos números apartados';
+    datos.telefono=r.telefono||datos.telefono;
+  } else {
+    for(let i=0;i<r.numeros.length;i++){
+      await pararDigitos(ts[i],r.numeros[i]);
+      await espera(350);
+    }
+    $('tomTit').textContent=r.numeros.length>1?'¡Estos son tus números!':'¡Este es tu número!';
   }
-  $('tomTit').textContent=r.numeros.length>1?'¡Estos son tus números!':'¡Este es tu número!';
   $('tot').textContent=peso(r.total);
   $('folio').textContent='Folio '+r.folio;
   const exp=new Date(r.expira_at);
@@ -431,9 +441,13 @@ $('girar').onclick=async()=>{
   if((estado&&estado.modo_pago)==='clip'){
     const mins=Math.max(1,Math.round((exp-Date.now())/60000));
     $('pagoTxt').innerHTML='Tienes <b>'+(mins>=120?Math.round(mins/60)+' horas':mins+' minutos')+'</b> para pagar; si no se completa el pago, los números regresan a la tómbola.';
+    if(r.existente)$('pagoTxt').innerHTML='Primero completa el pago de estos números; mientras no lo hagas, la tómbola no vuelve a girar.';
     const b=document.createElement('button');b.className='btn';b.textContent='Pagar '+peso(r.total)+' con tarjeta';
-    b.onclick=async()=>{b.disabled=true;b.textContent='Abriendo pago…';try{const p=await fn({accion:'crear',folio:r.folio,telefono:datos.telefono});location.href=p.url;}catch(e){b.disabled=false;b.textContent='Pagar '+peso(r.total)+' con tarjeta';$('pagoTxt').insertAdjacentHTML('beforeend','<div class="msg">'+e.message+'</div>');}};
-    btns.appendChild(b);
+    const pagar=async()=>{if(b.disabled)return;b.disabled=true;b.textContent='Abriendo pago…';try{const p=await fn({accion:'crear',folio:r.folio,telefono:datos.telefono});location.href=p.url;}catch(e){b.disabled=false;b.textContent='Pagar '+peso(r.total)+' con tarjeta';$('pagoTxt').insertAdjacentHTML('beforeend','<div class="msg">'+e.message+'</div>');}};
+    b.onclick=pagar; btns.appendChild(b);
+    const cu=document.createElement('div');cu.className='cuenta';cu.style.width='100%';btns.appendChild(cu);
+    let s=3; cu.textContent='Abriendo el pago en '+s+'…';
+    const iv=setInterval(()=>{s--; if(s>0){cu.textContent='Abriendo el pago en '+s+'…';} else {clearInterval(iv);cu.textContent='';pagar();}},1000);
   } else if(r.contacto){
     const msg=encodeURIComponent('Hola, quiero pagar mis boletos de Gana Moto. Folio '+r.folio+', números '+r.numeros.join(', ')+', total '+peso(r.total)+'.');
     const a=document.createElement('a');a.className='btn';a.href='https://wa.me/52'+String(r.contacto).replace(/\D/g,'').slice(-10)+'?text='+msg;a.target='_blank';a.rel='noopener';a.textContent='Pagar por WhatsApp';btns.appendChild(a);
