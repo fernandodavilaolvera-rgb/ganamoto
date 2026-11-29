@@ -181,7 +181,7 @@ V.compras=async v=>{
   pintarC();
 };
 function pintarC(){
-  const fs={pendiente:'Por pagar',pagada:'Pagadas',todas:'Todas',expirada:'Expiradas',cancelada:'Canceladas'};
+  const fs={pendiente:'Por pagar',pagada:'Pagadas',todas:'Todas',expirada:'Abandonos',cancelada:'Canceladas'};
   $('fc').innerHTML=Object.entries(fs).map(([k,t])=>`<button class="${k===filtroC?'on':''}" onclick="filtroC='${k}';pintarC()">${t} (${k==='todas'?COMPRAS.length:COMPRAS.filter(c=>c.estado===k).length})</button>`).join('');
   const q=buscaC.trim().toLowerCase();
   const L=COMPRAS.filter(c=>(filtroC==='todas'||c.estado===filtroC)&&(!q||(c.nombre||'').toLowerCase().includes(q)||(c.telefono||'').includes(q)||String(c.folio)===q||c.numeros.map(String).includes(q)));
@@ -192,6 +192,7 @@ function pintarC(){
       <div style="text-align:right"><span class="tag ${c.estado}">${c.estado}</span><div style="font-weight:700;margin-top:6px">${peso(c.total)}</div></div></div>
     <div class="chips">${c.numeros.map(n=>'<span class="chip">'+n+'</span>').join('')}</div>
     ${c.estado==='pendiente'?`<div class="row"><button class="btn s" onclick="pagar('${c.id}',${c.folio},${c.total})">Marcar pagada</button><button class="btn r s" onclick="cancelar('${c.id}',${c.folio})">Cancelar</button></div>`:''}
+    ${c.estado==='expirada'?`<div class="row"><span class="sub">Venció sin pago · bloqueado 24 h para volver a girar</span><button class="btn g s" onclick="desbloquear('${c.id}',${c.folio})">Quitar bloqueo</button></div>`:''}
     ${c.estado==='pagada'?`<div class="row"><span class="sub">Pagada ${c.medio?'· '+esc(c.medio):''}</span><button class="btn r s" onclick="cancelar('${c.id}',${c.folio},true)">Cancelar</button></div>`:''}
   </div>`).join(''):'<p style="color:var(--mut)">No hay compras aquí.</p>';
 }
@@ -201,6 +202,12 @@ function pagar(id,folio,total){
     <label>Referencia (opcional)</label><input id="mRef">
     <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn g" onclick="cerrarModal()">Cancelar</button><button class="btn" id="mOk">Confirmar pago</button></div><div class="msg" id="mMsg"></div>`);
   $('mOk').onclick=async()=>{try{await adm('pagar',{id,medio:$('mMedio').value,ref:$('mRef').value});cerrarModal();toast('Pago registrado');ir('compras');}catch(e){$('mMsg').textContent=e.message;}};
+}
+async function desbloquear(id,folio){
+  preguntar(`¿Quitar el bloqueo del folio ${folio}? Esa persona podrá volver a girar la tómbola.`,'Sí, quitar',async()=>{
+    const r=await fetch(SB+'/rest/v1/rpc/gm_admin_desbloquear',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({p_clave:CLAVE,p_id:id})});
+    if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.message||'Error');}
+    toast('Bloqueo quitado');ir('compras');});
 }
 function cancelar(id,folio,pagada){
   preguntar(`¿Cancelar el folio ${folio}? Sus números regresan a la tómbola.${pagada?' <b>Esta compra ya estaba pagada</b>; el reembolso se hace aparte.':''}`,'Sí, cancelar',async()=>{await adm('cancelar',{id});toast('Compra cancelada');ir('compras');});
