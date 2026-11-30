@@ -280,9 +280,9 @@ V.ajustes=async v=>{
   <div class="box"><h2>Algoritmo</h2>
     <label>Meta a cubrir (pesos)</label><div class="row"><input id="aMe" type="number" value="${c.meta}" style="flex:1"><button class="btn s" onclick="guardar('meta',+$('aMe').value)">Guardar</button></div>
     <label>En cuántos boletos</label><div class="row"><input id="aOb" type="number" value="${c.objetivo_boletos}" style="flex:1"><button class="btn s" onclick="guardar('objetivo_boletos',+$('aOb').value)">Guardar</button></div></div>
-  <div class="box"><h2>Cambiar clave</h2><div class="row"><input id="aCl" type="password" placeholder="Nueva clave (mínimo 8)" style="flex:1"><button class="btn s" id="aClB">Cambiar</button></div><div class="msg" id="aClM"></div></div>`;
+  <div class="box"><h2>Cambiar contraseña</h2><div class="row"><input id="aCl" type="password" placeholder="Nueva contraseña (mínimo 8)" style="flex:1"><button class="btn s" id="aClB">Cambiar</button></div><div class="msg" id="aClM"></div></div>`;
   $('aVA').onchange=e=>guardar('venta_abierta',e.target.checked);
-  $('aClB').onclick=async()=>{try{await adm('cambiar_clave',{nueva:$('aCl').value});CLAVE=$('aCl').value;try{sessionStorage.setItem('gm_clave',CLAVE)}catch(e){};toast('Clave cambiada');$('aCl').value='';}catch(e){$('aClM').textContent=e.message;}};
+  $('aClB').onclick=async()=>{try{await adm('cambiar_clave',{nueva:$('aCl').value});CLAVE=$('aCl').value;try{sessionStorage.setItem('gm_clave',CLAVE)}catch(e){};toast('Contraseña cambiada');$('aCl').value='';}catch(e){$('aClM').textContent=e.message;}};
 };
 async function guardar(clave,valor){try{await adm('config',{clave,valor});toast('Guardado');}catch(e){toast(e.message);}}
 </script>
