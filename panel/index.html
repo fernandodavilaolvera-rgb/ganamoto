@@ -167,6 +167,11 @@ V.resumen=async v=>{
     <div class="prog"><div style="width:${Math.min(100,r.pagados/r.minimo*100)}%"></div></div>
   </div>
   ${r.compras_pendientes?`<div class="box"><div class="row" style="justify-content:space-between"><span>${r.compras_pendientes} compras esperando pago</span><button class="btn s" onclick="filtroC='pendiente';ir('compras')">Ver</button></div></div>`:''}
+  <div class="box"><h2>Azar parejo</h2>
+    ${(()=>{const h=r.config.parejo_hasta?new Date(r.config.parejo_hasta):null;const on=h&&h>new Date();
+      return on?`<p style="margin:0 0 10px"><b class="ok">Encendido</b> hasta las <b>${h.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'})}</b> del ${h.toLocaleDateString('es-MX',{day:'numeric',month:'short'})}; mientras tanto todos los números salen parejo. Al terminar, la tómbola compensa sola.</p><button class="btn r s" onclick="parejo(0)">Apagar ya</button>`
+      :`<p style="margin:0 0 10px;color:var(--tx2);font-size:13px">Enciéndelo antes de mandar una liga a un grupo: durante ese tiempo los números salen totalmente al azar y después la tómbola compensa sola, sin afectar la meta.</p><div class="row"><button class="btn s" onclick="parejo(1)">1 hora</button><button class="btn s" onclick="parejo(3)">3 horas</button><button class="btn s" onclick="parejo(6)">6 horas</button></div>`;})()}
+  </div>
   <div class="box"><div class="row" style="justify-content:space-between"><span>Venta ${r.config.venta_abierta?'<b class="ok">abierta</b>':'<b style="color:var(--err)">cerrada</b>'}</span><button class="btn g s" onclick="ir('ajustes')">Ajustes</button></div></div>`;
 };
 
@@ -284,6 +289,7 @@ V.ajustes=async v=>{
   $('aVA').onchange=e=>guardar('venta_abierta',e.target.checked);
   $('aClB').onclick=async()=>{try{await adm('cambiar_clave',{nueva:$('aCl').value});CLAVE=$('aCl').value;try{sessionStorage.setItem('gm_clave',CLAVE)}catch(e){};toast('Contraseña cambiada');$('aCl').value='';}catch(e){$('aClM').textContent=e.message;}};
 };
+async function parejo(h){try{await adm('parejo',{horas:h});toast(h?'Azar parejo por '+h+(h>1?' horas':' hora'):'Azar parejo apagado');ir('resumen');}catch(e){toast(e.message);}}
 async function guardar(clave,valor){try{await adm('config',{clave,valor});toast('Guardado');}catch(e){toast(e.message);}}
 </script>
 </body>
